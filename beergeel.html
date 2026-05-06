@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeerGeel Furniture — Hargeisa's Finest</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --accent:#2c2c2c;
+  --accent2:#5a4a3a;
+  --accent3:#8b7355;
+  --gold:#c9a96e;
+  --gold2:#e8d5b0;
+  --accent-glow:rgba(201,169,110,0.3);
+  --accent-soft:rgba(201,169,110,0.1);
+  --bg:#faf8f5;
+  --bg2:#f3ede4;
+  --surface:#ffffff;
+  --surface2:#f7f3ee;
+  --border:#e8ddd0;
+  --border2:#d5c8b8;
+  --text:#1a1612;
+  --muted:#8a7d70;
+  --muted2:#b8a898;
+  --dark:#111009;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+  font-family:'Jost',sans-serif;
+  font-size:16px;
+}
+
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.5;
+}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-44px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(44px);}to{opacity:1;transform:translateX(0);}}
+@keyframes pulseRing{0%,100%{box-shadow:0 0 0 0 var(--accent-glow);}50%{box-shadow:0 0 0 14px rgba(201,169,110,0);}}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes shimmerSlide{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+@keyframes dotBlink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+@keyframes gradientShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.94);}to{opacity:1;transform:scale(1);}}
+@keyframes lineGrow{from{width:0;}to{width:100%;}}
+
+.animate-fadeUp{animation:fadeInUp 0.7s cubic-bezier(.22,1,.36,1) both;}
+.animate-fadeLeft{animation:fadeInLeft 0.7s cubic-bezier(.22,1,.36,1) both;}
+.animate-fadeRight{animation:fadeInRight 0.7s cubic-bezier(.22,1,.36,1) both;}
+.delay-1{animation-delay:0.08s;}.delay-2{animation-delay:0.16s;}.delay-3{animation-delay:0.24s;}.delay-4{animation-delay:0.32s;}.delay-5{animation-delay:0.4s;}
+
+header{
+  position:sticky;top:0;
+  display:flex;justify-content:space-between;
+  align-items:center;padding:18px 52px;
+  background:rgba(250,248,245,0.95);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  z-index:1000;
+  transition:padding 0.3s,box-shadow 0.3s;
+}
+header.scrolled{
+  padding:12px 52px;
+  box-shadow:0 4px 40px rgba(0,0,0,0.06);
+}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;cursor:pointer;}
+.logo-img{
+  width:48px;height:48px;border-radius:50%;
+  object-fit:contain;border:1px solid var(--border);
+  background:#fff;
+  display:block;flex-shrink:0;padding:2px;
+}
+.logo h2{
+  font-family:'Playfair Display',serif;
+  color:var(--text);font-size:1.2rem;font-weight:700;letter-spacing:0.5px;
+  line-height:1.2;
+}
+.logo h2 span{color:var(--gold);display:block;font-size:0.65rem;font-family:'Jost',sans-serif;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+
+nav{
+  display:flex;gap:2px;
+  background:rgba(0,0,0,0.03);
+  padding:5px;border-radius:30px;
+  border:1px solid var(--border);
+}
+nav a{
+  color:var(--muted);text-decoration:none;
+  padding:8px 22px;border-radius:24px;
+  cursor:pointer;font-size:0.85rem;font-weight:500;
+  transition:all 0.25s;letter-spacing:0.5px;text-transform:uppercase;
+}
+nav a:hover{background:rgba(0,0,0,0.04);color:var(--text);}
+nav a.active{
+  background:var(--accent);color:#fff;font-weight:600;
+  box-shadow:0 2px 16px rgba(44,44,44,0.25);
+}
+
+.whatsapp-btn{
+  background:var(--accent);color:#fff;
+  padding:10px 24px;border-radius:4px;
+  text-decoration:none;font-weight:600;font-size:0.8rem;
+  transition:transform 0.2s,box-shadow 0.2s;
+  display:flex;align-items:center;gap:8px;
+  white-space:nowrap;
+  letter-spacing:1px;text-transform:uppercase;
+  border:1px solid var(--accent);
+}
+.whatsapp-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(44,44,44,0.2);background:var(--accent2);}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:160px 24px 120px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(180deg, #f3ede4 0%, var(--bg) 100%);
+}
+.hero::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.hero-glow{
+  position:absolute;top:-80px;left:50%;
+  transform:translateX(-50%);
+  width:700px;height:700px;
+  background:radial-gradient(ellipse, rgba(201,169,110,0.07) 0%, transparent 68%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(201,169,110,0.1);
+  border:1px solid rgba(201,169,110,0.3);
+  padding:7px 20px;border-radius:2px;
+  font-size:0.72rem;color:var(--accent3);
+  margin-bottom:32px;
+  animation:fadeInUp 0.6s ease;
+  font-weight:600;letter-spacing:2.5px;text-transform:uppercase;
+}
+.hero-badge .dot{
+  width:6px;height:6px;background:var(--gold);
+  border-radius:50%;animation:dotBlink 1.5s infinite;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:5rem;margin-bottom:24px;line-height:1.0;
+  font-weight:800;letter-spacing:-1px;
+  animation:fadeInUp 0.7s ease 0.1s both;
+  color:var(--text);
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--gold);
+}
+.hero p{
+  color:var(--muted);font-size:1.05rem;max-width:480px;
+  margin:0 auto 48px;line-height:1.75;
+  animation:fadeInUp 0.7s ease 0.2s both;
+  font-weight:400;
+}
+.hero-btns{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  animation:fadeInUp 0.7s ease 0.3s both;
+}
+.btn-primary{
+  background:var(--accent);
+  color:#fff;padding:14px 32px;border-radius:3px;
+  text-decoration:none;font-weight:600;
+  transition:all 0.25s;
+  display:inline-flex;align-items:center;gap:10px;
+  box-shadow:0 4px 20px rgba(44,44,44,0.2);
+  position:relative;overflow:hidden;
+  font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);
+  transform:translateX(-100%);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(44,44,44,0.25);background:var(--accent2);}
+.btn-primary:hover::after{animation:shimmerSlide 0.6s ease;}
+.btn-secondary{
+  background:transparent;color:var(--text);
+  padding:14px 32px;border-radius:3px;
+  text-decoration:none;font-weight:600;
+  border:1.5px solid var(--border2);
+  transition:all 0.25s;cursor:pointer;font-size:0.85rem;
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+.btn-secondary:hover{border-color:var(--accent);background:rgba(44,44,44,0.04);color:var(--accent);}
+
+/* STATS BAR */
+.stats-bar{
+  display:flex;justify-content:center;
+  margin:0 52px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+  position:relative;
+}
+.stats-bar::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.stat-item{
+  flex:1;padding:36px 20px;text-align:center;
+  border-right:1px solid var(--border);
+  transition:background 0.3s;
+}
+.stat-item:hover{background:var(--surface2);}
+.stat-item:last-child{border-right:none;}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;color:var(--accent);margin-bottom:6px;
+}
+.stat-label{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-weight:500;}
+
+/* STORY */
+.story{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:80px;
+  padding:130px 60px;
+}
+.story-text{flex:1;max-width:520px;}
+.badge-label{
+  display:inline-block;
+  background:var(--accent-soft);
+  color:var(--accent3);padding:5px 16px;
+  border-radius:2px;font-size:0.7rem;
+  letter-spacing:2.5px;text-transform:uppercase;
+  font-weight:600;margin-bottom:22px;
+  border:1px solid rgba(201,169,110,0.25);
+}
+.story-text h2{
+  font-family:'Playfair Display',serif;
+  font-size:2.9rem;margin-bottom:24px;
+  line-height:1.15;font-weight:700;
+  color:var(--text);
+}
+.story-text p{color:var(--muted);line-height:1.9;margin-bottom:16px;font-size:0.97rem;font-weight:400;}
+.story-image{flex:1;position:relative;}
+.story-image img{
+  width:100%;height:460px;
+  object-fit:cover;border-radius:2px;
+  display:block;
+}
+.story-image-frame{
+  position:absolute;inset:-6px;
+  border-radius:4px;
+  border:1px solid var(--gold);
+  opacity:0.3;
+  pointer-events:none;z-index:1;
+}
+
+/* SECTION HEADER */
+.section-header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:80px 60px 32px;
+}
+.section-header-left h2{
+  font-family:'Playfair Display',serif;
+  font-size:2.1rem;font-weight:700;letter-spacing:-0.3px;
+  color:var(--text);
+}
+.section-header-left p{color:var(--muted);font-size:0.85rem;margin-top:6px;letter-spacing:0.5px;}
+.see-more-link{
+  display:flex;align-items:center;gap:8px;
+  color:var(--accent);font-size:0.78rem;font-weight:600;
+  cursor:pointer;
+  background:transparent;
+  border:1px solid var(--border2);
+  padding:9px 22px;border-radius:3px;
+  transition:all 0.25s;text-decoration:none;
+  letter-spacing:1.5px;text-transform:uppercase;
+}
+.see-more-link:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.see-more-link .arr{transition:transform 0.2s;}
+.see-more-link:hover .arr{transform:translateX(4px);}
+
+/* PRODUCTS GRID */
+.products{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;padding:0 60px 90px;
+}
+.card{
+  background:var(--surface);border-radius:2px;
+  overflow:hidden;cursor:pointer;
+  border:1px solid var(--border);
+  transition:all 0.4s cubic-bezier(.22,1,.36,1);
+  position:relative;
+}
+.card::after{
+  content:'';
+  position:absolute;inset:0;
+  border:1px solid transparent;
+  transition:border-color 0.35s;pointer-events:none;z-index:2;
+  border-radius:2px;
+}
+.card:hover{transform:translateY(-6px);background:var(--surface2);box-shadow:0 20px 50px rgba(0,0,0,0.08);}
+.card:hover::after{border-color:var(--gold);}
+.card-img-wrap{
+  position:relative;overflow:hidden;background:#ffffff;
+  height:240px;
+}
+.card img{
+  width:100%;height:100%;
+  object-fit:contain;
+  padding:16px;
+  transition:transform 0.6s cubic-bezier(.22,1,.36,1);
+}
+.card:hover img{transform:scale(1.05);}
+.card-badge{
+  position:absolute;top:12px;left:12px;
+  background:var(--accent);
+  color:#fff;font-size:0.65rem;font-weight:600;
+  padding:4px 12px;border-radius:2px;letter-spacing:1px;z-index:3;
+  text-transform:uppercase;
+}
+.card-content{padding:18px 20px 20px;}
+.card-content h3{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;font-weight:600;
+  margin-bottom:6px;color:var(--text);
+}
+.card-content p{font-size:0.78rem;color:var(--muted);margin-bottom:12px;line-height:1.5;}
+.card-footer{display:flex;justify-content:space-between;align-items:center;}
+.price{color:var(--accent2);font-weight:700;font-size:1rem;font-family:'Playfair Display',serif;}
+.card-cta{
+  font-size:0.7rem;color:var(--muted);font-weight:600;
+  background:transparent;border:1px solid var(--border2);
+  padding:5px 12px;border-radius:2px;
+  transition:all 0.25s;letter-spacing:0.5px;text-transform:uppercase;
+}
+.card:hover .card-cta{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* DIVIDER */
+.section-divider{
+  margin:0 60px;height:1px;
+  background:var(--border);
+}
+
+/* PROMO BANNER */
+.promo-banner{
+  margin:0 60px 0;
+  background:var(--accent);
+  border-radius:2px;padding:48px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:30px;overflow:hidden;position:relative;
+}
+.promo-banner::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:350px;height:350px;
+  background:radial-gradient(circle,rgba(255,255,255,0.05),transparent 70%);
+  pointer-events:none;
+}
+.promo-banner::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.promo-text h3{
+  font-family:'Playfair Display',serif;font-size:1.7rem;
+  font-weight:700;margin-bottom:8px;color:#fff;
+}
+.promo-text p{color:rgba(255,255,255,0.65);font-size:0.95rem;}
+.promo-text h3 span{color:var(--gold);}
+.promo-banner .btn-primary{
+  background:#fff;color:var(--accent);
+  box-shadow:none;flex-shrink:0;
+}
+.promo-banner .btn-primary:hover{background:var(--gold2);color:var(--accent);}
+
+/* PRODUCT SPECS */
+.product-specs{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin-bottom:26px;
+}
+.spec-tag{
+  display:flex;align-items:center;gap:6px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  padding:7px 14px;border-radius:2px;
+  font-size:0.78rem;color:var(--muted);
+  transition:border-color 0.25s;
+}
+.spec-tag:hover{border-color:var(--gold);}
+.spec-tag strong{color:var(--text);font-weight:600;}
+
+/* CATEGORY PAGE */
+.category-page{display:none;padding:60px;min-height:80vh;background:var(--bg);}
+.category-page h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;margin-bottom:10px;font-weight:700;
+  color:var(--text);
+}
+.category-page h1 em{font-style:italic;color:var(--gold);}
+.category-page .subtitle{color:var(--muted);margin-bottom:48px;font-size:1rem;letter-spacing:0.3px;}
+.category-back{
+  background:transparent;border:1px solid var(--border2);
+  color:var(--muted);padding:10px 24px;border-radius:2px;
+  cursor:pointer;margin-bottom:36px;font-size:0.78rem;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all 0.25s;font-weight:500;letter-spacing:1px;text-transform:uppercase;
+}
+.category-back:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+/* PRODUCT PAGE */
+.product-page{display:none;padding:60px;background:var(--bg);}
+.product-box{
+  display:flex;gap:60px;
+  background:var(--surface);border-radius:2px;
+  border:1px solid var(--border);
+  padding:48px;overflow:hidden;position:relative;
+}
+.product-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.product-box img{
+  width:400px;height:400px;
+  border-radius:2px;
+  object-fit:contain;background:#ffffff;
+  padding:24px;
+  flex-shrink:0;
+  border:1px solid var(--border);
+}
+.product-info{flex:1;padding-top:8px;}
+.product-info h2{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;margin-bottom:8px;
+  color:var(--text);
+}
+.product-tagline{
+  color:var(--accent3);font-size:0.9rem;font-weight:400;
+  margin-bottom:20px;font-style:italic;font-family:'Playfair Display',serif;
+}
+.product-info p.product-main-desc{color:var(--muted);line-height:1.9;margin-bottom:26px;font-size:0.97rem;}
+.price-big{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;font-weight:700;color:var(--accent);
+  margin-bottom:30px;
+  display:flex;align-items:baseline;gap:4px;
+}
+.price-big span{font-size:1rem;color:var(--muted);font-weight:400;font-family:'Jost',sans-serif;}
+.order-btn{
+  background:var(--accent);
+  color:#fff;padding:15px 36px;border-radius:3px;
+  text-decoration:none;display:inline-flex;
+  align-items:center;gap:10px;
+  font-weight:600;transition:all 0.25s;font-size:0.85rem;
+  letter-spacing:1.5px;text-transform:uppercase;
+  box-shadow:0 6px 24px rgba(44,44,44,0.2);
+}
+.order-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(44,44,44,0.25);background:var(--accent2);}
+.back-btn{
+  background:transparent;border:1px solid var(--border2);
+  color:var(--muted);padding:10px 24px;border-radius:2px;
+  cursor:pointer;margin-bottom:32px;font-size:0.78rem;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all 0.25s;font-weight:500;letter-spacing:1px;text-transform:uppercase;
+}
+.back-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.trust-row{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;}
+.trust-badge{
+  display:flex;align-items:center;gap:7px;
+  background:var(--surface2);border:1px solid var(--border);
+  padding:9px 16px;border-radius:2px;font-size:0.78rem;color:var(--muted);
+  transition:border-color 0.25s;letter-spacing:0.3px;
+}
+.trust-badge:hover{border-color:var(--gold);}
+
+/* CONTACT */
+.contact{
+  display:flex;gap:60px;padding:120px 60px;
+  align-items:flex-start;
+  background:var(--bg2);
+}
+.contact-left{flex:1;}
+.contact-left h2{
+  font-family:'Playfair Display',serif;
+  font-size:2.5rem;font-weight:700;margin-bottom:10px;
+  color:var(--text);
+}
+.contact-left>p{color:var(--muted);margin-bottom:36px;font-size:0.97rem;}
+.contact-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:18px 22px;border-radius:2px;
+  margin-bottom:12px;display:flex;align-items:center;gap:16px;
+  transition:all 0.25s;font-size:0.95rem;
+}
+.contact-card:hover{border-color:var(--gold);transform:translateX(4px);box-shadow:0 4px 20px rgba(0,0,0,0.05);}
+.contact-icon{
+  width:42px;height:42px;border-radius:2px;
+  background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+  border:1px solid rgba(201,169,110,0.2);
+}
+.contact-label{font-size:0.7rem;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:1.5px;font-weight:600;}
+.contact-map{flex:1.3;isolation:isolate;contain:layout style;}
+.contact-map iframe{
+  width:100%;height:440px;border:none;
+  border-radius:2px;display:block;
+  will-change:auto;transform:translateZ(0);backface-visibility:hidden;
+  border:1px solid var(--border);
+}
+
+/* FOOTER */
+.bottom-section{
+  background:var(--accent);padding:48px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.features{display:flex;gap:36px;}
+.feature{display:flex;align-items:center;gap:14px;font-size:0.85rem;}
+.feature-icon{
+  width:38px;height:38px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+  border-radius:2px;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+}
+.feature-title{font-weight:600;font-size:0.83rem;margin-bottom:2px;color:#fff;letter-spacing:0.5px;}
+.feature-sub{color:rgba(255,255,255,0.5);font-size:0.73rem;letter-spacing:0.3px;}
+.social{display:flex;gap:10px;}
+.social a{
+  width:46px;height:46px;background:rgba(255,255,255,0.06);
+  display:flex;align-items:center;justify-content:center;
+  border-radius:2px;transition:all 0.3s;
+  border:1px solid rgba(255,255,255,0.12);
+}
+.social img{width:20px;filter:brightness(0) invert(1);transition:filter 0.3s;}
+.social a:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-2px);}
+.social a:hover img{filter:brightness(0);}
+.copyright{color:rgba(255,255,255,0.3);font-size:0.75rem;margin-top:12px;letter-spacing:0.5px;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* MEDIA QUERIES */
+@media(max-width:1200px){
+  .products,.category-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:1024px){
+  header{padding:14px 24px;}
+  .hero h1{font-size:3.5rem;}
+  .stats-bar{margin:0 24px;}
+  .story{padding:80px 40px;gap:50px;}
+  .story-text h2{font-size:2.2rem;}
+  .section-header{padding:60px 40px 26px;}
+  .products,.category-grid{grid-template-columns:repeat(3,1fr);padding:0 40px 60px;gap:16px;}
+  .category-page,.product-page{padding:36px 40px;}
+  .product-box{gap:40px;padding:36px;}
+  .product-box img{width:320px;height:320px;}
+  .contact{padding:80px 40px;gap:40px;}
+  .bottom-section{padding:36px 40px;}
+  .section-divider{margin:0 40px;}
+  .promo-banner{margin:0 40px;}
+}
+@media(max-width:767px){
+  header{padding:12px 16px;gap:12px;}
+  nav{display:none;}
+  .whatsapp-btn{padding:9px 14px;font-size:0.78rem;}
+  .hero{padding:100px 16px 80px;}
+  .hero h1{font-size:2.6rem;}
+  .hero p{font-size:0.95rem;}
+  .hero-btns{gap:10px;}
+  .btn-primary,.btn-secondary{padding:13px 22px;font-size:0.78rem;}
+  .stats-bar{margin:0 16px;flex-wrap:wrap;border-radius:2px;}
+  .stat-item{flex:1 1 45%;padding:24px 12px;border-right:none;border-bottom:1px solid var(--border);}
+  .stat-item:nth-child(odd){border-right:1px solid var(--border);}
+  .stat-item:nth-last-child(-n+2){border-bottom:none;}
+  .stat-num{font-size:1.7rem;}
+  .story{flex-direction:column;padding:55px 16px;gap:32px;}
+  .story-text{max-width:100%;}
+  .story-text h2{font-size:2rem;}
+  .story-image img{height:280px;}
+  .section-header{padding:48px 16px 18px;flex-wrap:wrap;gap:12px;}
+  .section-header-left h2{font-size:1.6rem;}
+  .products,.category-grid{grid-template-columns:1fr 1fr;padding:0 16px 55px;gap:12px;}
+  .card-img-wrap{height:170px;background:#ffffff;}
+  .card-content{padding:12px 14px 14px;}
+  .card-content h3{font-size:0.9rem;}
+  .price{font-size:0.9rem;}
+  .section-divider{margin:0 16px;}
+  .promo-banner{margin:0 16px;padding:30px 24px;flex-direction:column;gap:20px;}
+  .promo-text h3{font-size:1.4rem;}
+  .category-page{padding:22px 16px;}
+  .category-page h1{font-size:2rem;}
+  .product-page{padding:22px 16px;}
+  .product-box{flex-direction:column;padding:22px;gap:22px;}
+  .product-box img{width:100%;height:260px;}
+  .product-info h2{font-size:1.7rem;}
+  .price-big{font-size:1.9rem;}
+  .order-btn{width:100%;justify-content:center;}
+  .contact{flex-direction:column;padding:55px 16px;gap:32px;background:var(--bg2);}
+  .contact-left h2{font-size:2rem;}
+  .contact-map iframe{height:300px;}
+  .bottom-section{flex-direction:column;gap:24px;padding:36px 16px;text-align:center;}
+  .features{flex-direction:column;gap:16px;align-items:center;}
+  .product-specs{gap:7px;}
+  .spec-tag{font-size:0.74rem;padding:6px 11px;}
+}
+@media(max-width:380px){
+  .hero h1{font-size:2rem;}
+  .products,.category-grid{grid-template-columns:1fr;}
+  .stat-item{flex:1 1 100%;border-right:none !important;}
+  .stat-item:nth-last-child(-n+2){border-bottom:1px solid var(--border);}
+  .stat-item:last-child{border-bottom:none;}
+}
+</style>
+</head>
+
+<body>
+
+<header id="mainHeader">
+<a class="logo" onclick="showHome()" href="#">
+  <img class="logo-img" src="images/logo.jpeg" alt="BeerGeel Furniture Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+  <div style="display:none;width:48px;height:48px;border-radius:50%;background:var(--accent);align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;border:1px solid var(--border);">🪑</div>
+  <h2>BeerGeel<span>Furniture</span></h2>
+</a>
+
+<nav>
+  <a onclick="showHome()" id="nav-home" class="active">Home</a>
+  <a onclick="showCategory('fadhi')" id="nav-fadhi">Fadhi</a>
+  <a onclick="showCategory('qaaci')" id="nav-qaaci">Qaaci</a>
+  <a onclick="showHome(); setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),100)" id="nav-contact">Contact Us</a>
+</nav>
+
+<a href="https://wa.me/252634544787" target="_blank" class="whatsapp-btn">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>WhatsApp</span>
+</a>
+</header>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="hero-badge"><span class="dot"></span>🇸🇴 Proudly Crafted in Hargeisa</div>
+    <h1>Quality <em>&amp; Built</em><br>To Last</h1>
+    <p>Handcrafted fadhi and qaaci — designed with care and precision to elevate every room in your Hargeisa home.</p>
+    <div class="hero-btns">
+      <a href="#fadhi-section" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Browse Collection
+      </a>
+      <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat-item reveal delay-1"><div class="stat-num">1,200+</div><div class="stat-label">Happy Homes</div></div>
+    <div class="stat-item reveal delay-2"><div class="stat-num">80+</div><div class="stat-label">Product Styles</div></div>
+    <div class="stat-item reveal delay-3"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-item reveal delay-4"><div class="stat-num">100%</div><div class="stat-label">Customer Satisfaction</div></div>
+  </div>
+
+  <section class="story">
+    <div class="story-text reveal animate-fadeLeft">
+      <div class="badge-label">Our Story</div>
+      <h2>Born in Hargeisa,<br>Built for Generations</h2>
+      <p>BeerGeel Furniture was founded in the heart of Hargeisa, Somaliland — built on a deep respect for fine craftsmanship and a clear understanding of what makes a house truly feel like home.</p>
+      <p>Every piece in our collection is selected with care — from solid-wood fadhi to beautifully crafted qaaci sets — all offered at fair, transparent prices with the personal service our community deserves.</p>
+      <a href="https://wa.me/252634544787" target="_blank" class="btn-primary" style="display:inline-flex;margin-top:18px;">Enquire Now</a>
+    </div>
+    <div class="story-image reveal animate-fadeRight">
+      <img src="images/us.jpeg" data-key="us" onerror="this.src='https://placehold.co/600x460/f3ede4/8a7d70?text=BeerGeel+Furniture'">
+      <div class="story-image-frame"></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- FADHI SECTION -->
+  <div class="section-header reveal" id="fadhi-section">
+    <div class="section-header-left">
+      <h2>🪑 Fadhi</h2>
+      <p>Premium fadhi — sofas, armchairs &amp; living room essentials</p>
+    </div>
+    <a class="see-more-link" onclick="showCategory('fadhi')">View All <span class="arr">→</span></a>
+  </div>
+  <section class="products" id="fadhi-home"></section>
+
+  <div class="section-divider"></div>
+
+  <div class="promo-banner reveal">
+    <div class="promo-text">
+      <h3>Need guidance selecting the right piece? <span>We are here.</span></h3>
+      <p>Send us a WhatsApp message and our team will help you find the ideal furniture for your home.</p>
+    </div>
+    <a href="https://wa.me/252634544787" target="_blank" class="btn-primary">Chat on WhatsApp</a>
+  </div>
+
+  <div class="section-divider" style="margin-top:0;"></div>
+
+  <!-- QAACI SECTION -->
+  <div class="section-header reveal" id="qaaci-section">
+    <div class="section-header-left">
+      <h2>🛏️ Qaaci</h2>
+      <p>Elegant qaaci — beds, wardrobes &amp; bedroom essentials</p>
+    </div>
+    <a class="see-more-link" onclick="showCategory('qaaci')">View All <span class="arr">→</span></a>
+  </div>
+  <section class="products" id="qaaci-home"></section>
+
+  <section id="contact" class="contact">
+    <div class="contact-left reveal animate-fadeLeft">
+      <div class="badge-label">Contact Us</div>
+      <h2>Visit Our Showroom</h2>
+      <p>We are here to help you find exactly what you are looking for. Visit us in Hargeisa or reach out via WhatsApp at any time.</p>
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <div><div class="contact-label">Email</div>beergeelfurniture@gmail.com</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div><div class="contact-label">Phone</div>(+252) 63 4544787</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div><div class="contact-label">Location</div>Gobonimo Market, Idacada — Hargeisa, Somaliland</div>
+      </div>
+    </div>
+    <div class="contact-map">
+      <iframe
+        loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=44.0513%2C9.5611%2C44.0715%2C9.5813&layer=mapnik&marker=9.57118434617039%2C44.061382980433095"
+      ></iframe>
+    </div>
+  </section>
+
+  <div class="bottom-section">
+    <div>
+      <div class="features">
+        <div class="feature"><div class="feature-icon">✅</div><div><div class="feature-title">Quality Guaranteed</div><div class="feature-sub">Premium craftsmanship</div></div></div>
+        <div class="feature"><div class="feature-icon">🚚</div><div><div class="feature-title">Home Delivery</div><div class="feature-sub">All across Hargeisa</div></div></div>
+        <div class="feature"><div class="feature-icon">🎧</div><div><div class="feature-title">Dedicated Support</div><div class="feature-sub">Always here for you</div></div></div>
+      </div>
+      <div class="copyright">© 2026 BeerGeel Furniture. All rights reserved.</div>
+      <div class="copyright" style="margin-top:6px;opacity:0.5;">Developed by Assad Creativity</div>
+    </div>
+    <div class="social">
+      <a href="https://www.facebook.com/share/18gJC2dkDk/?mibextid=wwXIfr" target="_blank" title="Facebook"><img src="https://img.icons8.com/ios-filled/50/ffffff/facebook-new.png"/></a>
+      <a href="https://www.tiktok.com/@beergeelfurniture?_r=1&_t=ZS-95yiuczhcaC" target="_blank" title="TikTok"><img src="https://img.icons8.com/ios-filled/50/ffffff/tiktok.png"/></a>
+      <a href="https://wa.me/252634544787" target="_blank" title="WhatsApp"><img src="https://img.icons8.com/ios-filled/50/ffffff/whatsapp.png"/></a>
+    </div>
+  </div>
+
+</div><!-- end homePage -->
+
+<!-- CATEGORY PAGE -->
+<div class="category-page" id="categoryPage">
+  <button class="category-back" onclick="showHome()">← Back to Home</button>
+  <h1 id="categoryTitle">Category</h1>
+  <p class="subtitle" id="categorySubtitle"></p>
+  <div class="category-grid" id="categoryGrid"></div>
+</div>
+
+<!-- PRODUCT PAGE -->
+<section class="product-page" id="productPage">
+  <button class="back-btn" onclick="goBack()">← Go Back</button>
+  <div class="product-box">
+    <img id="pImg" alt="Product Image">
+    <div class="product-info">
+      <h2 id="pTitle"></h2>
+      <div class="product-tagline" id="pTagline"></div>
+      <p class="product-main-desc" id="pDesc"></p>
+      <div class="product-specs" id="pSpecs"></div>
+      <div class="price-big" id="pPrice"></div>
+      <a id="orderBtn" class="order-btn" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order via WhatsApp
+      </a>
+      <div class="trust-row">
+        <div class="trust-badge">✅ Premium Quality</div>
+        <div class="trust-badge">🚚 Delivery in Hargeisa</div>
+        <div class="trust-badge">💬 Expert Guidance</div>
+        <div class="trust-badge">↩️ Easy Returns</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const phone = "252634544787";
+
+const IMAGES = {
+  sofa1:"images/f1.jpeg", sofa2:"images/f2.jpeg", sofa3:"images/f3.jpeg", sofa4:"images/f4.jpeg",
+  ottoman:"images/f5.jpeg", armchair:"images/f6.jpeg", majlis:"images/f7.jpeg", loveseat:"images/f8.jpeg",
+  recliner:"images/f9.jpeg", sofabed:"images/f10.jpeg", bench:"images/f11.jpeg", kidssofa:"images/f12.jpeg",
+  gardensofa:"images/f13.jpeg", bed1:"images/q1.jpeg", wardrobe:"images/q2.jpeg",
+  dressing:"images/q3.jpeg", bedside:"images/q4.jpeg", logo:"images/logo.jpeg", us:"images/us.jpeg",
+};
+
+const fadhiProducts = [
+  {name:"Fadhi", price:749.9,  img:IMAGES.sofa1,      tagline:"Where gathering becomes ceremony.",            desc:"The Fadhi Royal Velvet is a three-piece fadhi set — a three-seater and two armchairs — upholstered in hand-stitched crushed velvet and built on a kiln-dried hardwood frame. In Somali culture, the fadhi is not merely a place to sit; it is where guests are welcomed, families convene, and important conversations are held. This set honours that tradition with the craftsmanship it deserves.",           specs:[{label:"Set",value:"3-Piece (3+1+1)"},{label:"Upholstery",value:"Crushed Velvet"},{label:"Frame",value:"Kiln-Dried Hardwood"},{label:"Cushion Fill",value:"High-Density Foam"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI am interested in the *Fadhi* (3+1+1) priced at *$850*.\n\nCould you please confirm:\n• Current stock availability\n• Available colour options\n• Estimated delivery timeline\n• Any customisation options\n\nThank you."},
+  {name:"Fadhi", price:749.9, img:IMAGES.sofa2,      tagline:"A fadhi that brings the whole family together.", desc:"The Fadhi Milano Corner is an expansive L-shaped fadhi configuration offering generous, continuous seating for the entire household. Upholstered in a stain-resistant fabric weave and raised on brushed stainless steel legs, this piece reflects the Somali value of open, hospitable living — a space where no guest need stand and every gathering feels effortless.",          specs:[{label:"Configuration",value:"L-Shape Corner"},{label:"Seating Capacity",value:"5–6 People"},{label:"Fabric",value:"Stain-Resistant Weave"},{label:"Legs",value:"Brushed Stainless Steel"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI would like to enquire about the *Fadhi* (L-Shape) priced at *$1,100*.\n\nCould you please advise:\n• Available fabric and colour options\n• Left or right orientation availability\n• Delivery and assembly in Hargeisa\n• Lead time if not in stock\n\nThank you."},
+  {name:"Fadhi", price:749.9,  img:IMAGES.sofa3,      tagline:"A timeless fadhi with enduring character.",    desc:"The Fadhi Heritage Chesterfield brings the iconic deep-button tufted silhouette — a hallmark of distinguished interior design — into the Hargeisa home. Its hand-stitched back, generously rolled arms, and solid beech hardwood frame represent a commitment to craftsmanship that transcends trends. A fadhi that commands respect the moment it enters a room.",               specs:[{label:"Style",value:"Deep Button Tufted"},{label:"Material",value:"Foam Core / Velvet"},{label:"Seating",value:"3-Seater"},{label:"Frame",value:"Solid Beech Hardwood"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI am interested in the *Fadhi* (3-Seater) priced at *$780*.\n\nI would like to know:\n• Available upholstery and colour range\n• Whether a matching armchair is available\n• Estimated delivery timeframe\n• Care and maintenance guidance\n\nThank you."},
+  {name:"Fadhi", price:749.9,  img:IMAGES.sofa4,      tagline:"A composed fadhi for calm, considered spaces.", desc:"The Fadhi Nordic Linen is a two-seater fadhi defined by restraint and quality. Natural blended linen upholstery and finished solid oak legs bring organic warmth and a sense of calm to any room. Designed for apartments and more intimate living spaces, it embodies the principle that the finest fadhi need not dominate — it simply elevates.",                              specs:[{label:"Style",value:"Scandinavian Minimal"},{label:"Upholstery",value:"Natural Blended Linen"},{label:"Legs",value:"Solid Oak, Natural Finish"},{label:"Seating",value:"2-Seater"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI am enquiring about the *Fadhi* (2-Seater) priced at *$420*.\n\nCould you please share:\n• Available linen colour options\n• Exact dimensions\n• Whether cushion covers are machine-washable\n• Delivery options within Hargeisa\n\nThank you."},
+  {name:"Fadhi", price:599.9,  img:IMAGES.ottoman,    tagline:"A refined extension of your fadhi.",           desc:"The Fadhi Ottoman is a dual-purpose piece that serves both as a plush footrest to complement your fadhi and as a hidden storage solution for blankets, cushions, and household essentials. The soft-close lid mechanism opens quietly and securely, reflecting the considered design philosophy applied to every item in our collection.",                                         specs:[{label:"Dimensions",value:"80 × 50 × 45 cm"},{label:"Storage Capacity",value:"100L Interior"},{label:"Upholstery",value:"Velvet / PU Leather"},{label:"Lid Mechanism",value:"Soft-Close Hinge"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI would like to order the *Fadhi* (Ottoman) priced at *$120*.\n\nCould you please confirm:\n• Available upholstery options and colours\n• Current stock availability\n• Delivery arrangements in Hargeisa\n\nThank you."},
+  {name:"Fadhi", price:599.9,  img:IMAGES.armchair,   tagline:"A single fadhi of quiet distinction.",         desc:"The Fadhi Wingback Armchair is a statement piece in its own right — a single-seat fadhi that provides generous lumbar and shoulder support through its signature high-winged back. Whether positioned beside a larger fadhi set or standing alone as an accent chair, it offers the kind of personal, enveloping comfort that defines a truly well-considered interior.",        specs:[{label:"Style",value:"Wingback Armchair"},{label:"Upholstery",value:"Premium Fabric / Velvet"},{label:"Seat Height",value:"48 cm"},{label:"Weight Capacity",value:"150 kg"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI am interested in the *Fadhi* (Wingback Armchair) priced at *$260*.\n\nI would like to know:\n• Available upholstery types and colour options\n• Whether a swivel base is available\n• Current lead time and delivery options\n• Whether it pairs well with any current fadhi sets\n\nThank you."},
+  {name:"Fadhi", price:599.9,  img:IMAGES.majlis,     tagline:"The traditional fadhi, honoured in full.",     desc:"The Fadhi Majlis Floor Gathering Set is a tribute to one of the most important traditions in Somali and East African culture — the floor-level gathering, or majlis, where family and guests come together in equality and warmth. Eight wide floor cushions in hand-stitched traditional fabric, paired with a solid hardwood low table, create a complete and dignified fadhi experience rooted in cultural authenticity.", specs:[{label:"Pieces",value:"8 Floor Cushions + Low Table"},{label:"Fabric",value:"Hand-Stitched & Piped"},{label:"Cushion Fill",value:"Premium Foam & Fibre Blend"},{label:"Table Material",value:"Solid Hardwood, Low Profile"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI am enquiring about the *Fadhi* (Majlis Floor Set) priced at *$380*.\n\nCould you please confirm:\n• Available fabric patterns and colour options\n• Whether cushion covers are removable for washing\n• Delivery timeline and service area\n• Whether additional cushions can be ordered separately\n\nThank you."},
+  {name:"Fadhi", price:749.9,  img:IMAGES.loveseat,   tagline:"An intimate fadhi for refined spaces.",        desc:"The Fadhi Loveseat is a compact two-seater fadhi ideal for living rooms, bedrooms, or private sitting areas where space is considered a luxury in itself. Its hotel-grade coil-spring base, padded arms, and 140 cm footprint make it one of the most versatile and comfortable pieces in the BeerGeel fadhi collection.",                                                   specs:[{label:"Seating",value:"2-Seater Loveseat"},{label:"Width",value:"140 cm"},{label:"Cushions",value:"Coil Spring + Foam"},{label:"Frame",value:"Engineered Hardwood"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI would like to enquire about the *Fadhi* (Loveseat) priced at *$310*.\n\nCould you please advise:\n• Available upholstery options and colours\n• Exact dimensions\n• Delivery options to my location in Hargeisa\n• Whether it pairs with any armchair or fadhi set\n\nThank you."},
+  {name:"Fadhi", price:449.9,  img:IMAGES.recliner,   tagline:"The ultimate personal fadhi.",                 desc:"The Fadhi Recliner is a single-seat fadhi engineered for complete rest. A smooth manual-recline mechanism raises the integrated footrest and allows the backrest to reach your preferred angle — creating an uninterrupted surface of support from head to toe. Designed for the individual who understands that true comfort is not a luxury, it is a standard.",                 specs:[{label:"Mechanism",value:"Manual Recline"},{label:"Positions",value:"Upright, Lounging, Full Recline"},{label:"Upholstery",value:"Bonded Leather / Fabric"},{label:"Weight Capacity",value:"160 kg"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI am interested in the *Fadhi* (Recliner) priced at *$490*.\n\nI would like to ask:\n• Available upholstery options and colour range\n• Exact dimensions when fully reclined\n• Warranty and after-sales support details\n• Delivery and assembly service in Hargeisa\n\nThank you."},
+  {name:"Fadhi", price:749.9,  img:IMAGES.sofabed,    tagline:"A fadhi by day. A bed by night.",              desc:"The Fadhi Sofa Bed is a three-seater fadhi that unfolds into a comfortable double bed in under thirty seconds. It is the considered solution for homes that honour guests without the need for a dedicated guest room — a piece that understands how Somali hospitality works in practice, and rises to meet it.",                                                             specs:[{label:"Fadhi Configuration",value:"3-Seater"},{label:"Bed Size",value:"Double (140 × 200 cm)"},{label:"Mattress",value:"Folding Foam Mattress Included"},{label:"Mechanism",value:"Click-Clack Fold-Out"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI am enquiring about the *Fadhi* (Sofa Bed) priced at *$560*.\n\nCould you please confirm:\n• Available upholstery and colour options\n• Folded dimensions\n• Whether the included mattress is suitable for regular guest use\n• Delivery timeline and installation service\n\nThank you."},
+  {name:"Fadhi", price:799.9,  img:IMAGES.bench,      tagline:"A versatile fadhi of clean proportion.",       desc:"The Fadhi Accent Bench is a tightly upholstered, rectangular fadhi that works with equal elegance at the foot of a bed, in an entrance hall, or as supplementary seating in a living space. Its clean silhouette and refined metal leg options make it a quietly confident addition to any interior — traditional or contemporary.",                                         specs:[{label:"Dimensions",value:"120 × 40 × 48 cm"},{label:"Upholstery",value:"Boucle / Velvet / Linen"},{label:"Legs",value:"Gold or Matte Black Metal"},{label:"Weight Capacity",value:"200 kg"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI would like to enquire about the *Fadhi* (Accent Bench) priced at *$180*.\n\nI would like to know:\n• Available upholstery options and colour choices\n• Metal leg finish options (gold vs matte black)\n• Current stock availability\n• Delivery options in Hargeisa\n\nThank you."},
+  {name:"Fadhi", price:799.9,   img:IMAGES.kidssofa,   tagline:"Their own fadhi, from the very beginning.",   desc:"The Fadhi Children's Mini Armchair gives the youngest members of the household their own designated place in the gathering — a correctly proportioned fadhi built to the scale of children aged two to eight. Crafted from REACH-certified non-toxic materials and upholstered in washable velvet, it is as worry-free for parents as it is delightful for children.",         specs:[{label:"Age Range",value:"2–8 Years"},{label:"Seat Width",value:"50 cm"},{label:"Upholstery",value:"Washable Velvet"},{label:"Safety",value:"Non-Toxic, REACH Certified"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI am interested in the *Fadhi* (Children's Mini Armchair) priced at *$95*.\n\nCould you please advise:\n• Available colours and any pattern options\n• Exact dimensions\n• Current stock availability and delivery lead time\n• Care instructions for the washable velvet\n\nThank you."},
+  {name:"Fadhi", price:749.9,  img:IMAGES.gardensofa, tagline:"Extend your fadhi to the open air.",           desc:"The Fadhi Outdoor Garden Set brings the comfort and considered design of an interior fadhi to your terrace, courtyard, or garden. Constructed from UV-stabilised synthetic rattan over a powder-coated steel frame, with all-weather upholstered cushions, this three-piece set is purpose-built to withstand the Hargeisa climate — and to remain as beautiful in its second year as its first.", specs:[{label:"Pieces",value:"3-Piece (2-Seater + 1 Chair + Table)"},{label:"Material",value:"Synthetic Rattan + Steel Frame"},{label:"Cushions",value:"Water-Resistant Outdoor Fabric"},{label:"Weather Rating",value:"UV & Rain Resistant"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI would like to enquire about the *Fadhi* (Outdoor Garden Set) priced at *$650*.\n\nCould you please confirm:\n• Available rattan and cushion colour options\n• Approximate dimensions of each piece\n• Whether a protective cover is available\n• Delivery timeline and service area\n\nThank you."}
+];
+
+const qaaciProducts = [
+  {name:"Qaaci",  price:399.9, img:IMAGES.bed1,     tagline:"The centrepiece of a distinguished qaaci.",    desc:"The Fadhi Qaaci Sultan King Bed is designed to be the commanding focal point of the master bedroom. Its 140 cm hand-tufted velvet headboard and solid hardwood slatted base combine visual grandeur with the structural integrity required for a lifetime of use. A qaaci bed frame that reflects the seriousness with which a home's most private room deserves to be considered.", specs:[{label:"Size",value:"King (180 × 200 cm)"},{label:"Headboard Height",value:"140 cm"},{label:"Upholstery",value:"Deep-Tufted Velvet"},{label:"Base",value:"Solid Hardwood Slatted"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI am interested in the *Qaaci* (King Bed) priced at *$720*.\n\nI would like to enquire about:\n• Available velvet colours and upholstery finishes\n• Under-bed storage drawer options\n• Mattress recommendations\n• Delivery and assembly service in Hargeisa\n\nThank you."},
+  {name:"Qaaci",  price:399.9, img:IMAGES.wardrobe, tagline:"Complete qaaci storage, beautifully resolved.", desc:"The Fadhi Qaaci 5-Door Mirrored Wardrobe is the most comprehensive bedroom storage solution in our collection. Five doors — including a full-length central mirror — enclose generous hanging rails, deep shelving, and integrated drawers within a single floor-to-ceiling unit. Hydraulic soft-close hinges and a smooth-glide rail system speak to the level of interior quality expected of every BeerGeel piece.", specs:[{label:"Doors",value:"5-Door with Full-Length Mirror"},{label:"Width",value:"250 cm"},{label:"Interior",value:"Hanging Rail + Shelves + Drawers"},{label:"Hinges",value:"Hydraulic Soft-Close"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI would like to enquire about the *Qaaci* (5-Door Mirrored Wardrobe) priced at *$580*.\n\nCould you please advise:\n• Available finishes and colour options\n• Whether the internal shelving layout is customisable\n• Delivery and professional installation service\n• Lead time for custom sizing if required\n\nThank you."},
+  {name:"Qaaci",  price:399.9, img:IMAGES.dressing, tagline:"A refined addition to every qaaci.",            desc:"The Fadhi Qaaci Dressing Table with Stool is a complete vanity station that brings order and elegance to the daily routine. An adjustable tri-fold mirror eliminates blind spots, six deep drawers provide dedicated storage for cosmetics and accessories, and a matching upholstered stool completes the set — no additional purchase required.",                               specs:[{label:"Mirror",value:"Adjustable Tri-Fold"},{label:"Drawers",value:"6 Deep Drawers"},{label:"Stool",value:"Matching Upholstered Stool Included"},{label:"Finish",value:"Gloss White / Natural Oak"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI am interested in the *Qaaci* (Dressing Table with Stool) priced at *$290*.\n\nCould you please confirm:\n• Available finish options\n• Exact dimensions of the table surface\n• Whether the LED lighting upgrade is available\n• Delivery and assembly options in Hargeisa\n\nThank you."},
+  {name:"Qaaci",  price:399.9, img:IMAGES.bedside,  tagline:"Balanced qaaci design, sold as a pair.",        desc:"The Fadhi Qaaci Bedside Tables are sold as a matched pair, providing perfect symmetry and thoughtful bedside storage on both sides of the bed. Each table features a smooth-glide single drawer and an open lower shelf — finished in your choice of walnut, white, or natural oak to complement any qaaci interior.",                                                           specs:[{label:"Quantity",value:"Pair (2 Tables)"},{label:"Dimensions",value:"45 × 40 × 55 cm (each)"},{label:"Storage",value:"1 Drawer + Open Shelf"},{label:"Finish",value:"Walnut / White / Oak"}], waMsg:"Hello BeerGeel Furniture! 👋\n\nI would like to order the *Qaaci* (Bedside Tables Pair) priced at *$160*.\n\nCould you please advise:\n• Available finish options\n• Whether drawer handles are metal or recessed\n• Current stock availability and delivery lead time\n• Whether they can be ordered alongside any qaaci bed frames\n\nThank you."}
+];
+
+const categoryInfo = {
+  fadhi: { title:"🪑 Fadhi", subtitle:"Premium fadhi — sofas, armchairs & living room essentials", data:fadhiProducts },
+  qaaci: { title:"🛏️ Qaaci", subtitle:"Elegant qaaci — beds, wardrobes & bedroom essentials", data:qaaciProducts }
+};
+
+let currentCategory = null;
+let lastScroll = 0;
+let currentPageData = [];
+
+function openProductByIndex(index) {
+  const p = currentPageData[index];
+  if (!p) return;
+  lastScroll = window.scrollY;
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("categoryPage").style.display = "none";
+  document.getElementById("productPage").style.display = "block";
+  document.getElementById("pTitle").innerText = p.name;
+  document.getElementById("pTagline").innerText = p.tagline;
+  document.getElementById("pPrice").innerHTML = "$" + p.price + '<span>USD</span>';
+  document.getElementById("pDesc").innerText = p.desc;
+  document.getElementById("pImg").src = p.img;
+  document.getElementById("pImg").onerror = function(){ this.src = 'https://placehold.co/400x400/f3ede4/8a7d70?text=' + encodeURIComponent(p.name); };
+  document.getElementById("pSpecs").innerHTML = (p.specs || []).map(s => `<div class="spec-tag"><strong>${s.label}:</strong> ${s.value}</div>`).join('');
+  const msg = p.waMsg || `Hello BeerGeel Furniture!\n\nI am interested in the *${p.name}* (Price: $${p.price}).\n\nCould you please provide further information including availability, colour options, and delivery to Hargeisa?\n\nThank you.`;
+  document.getElementById("orderBtn").href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+  window.scrollTo(0, 0);
+}
+
+function renderHomeSection(data, elId, limit) {
+  const container = document.getElementById(elId);
+  if (!container) return;
+  const items = limit ? data.slice(0, limit) : data;
+  const dataKey = "bgdata_" + elId;
+  window[dataKey] = data;
+  container.innerHTML = items.map((p, i) => `
+    <div class="card reveal" style="animation-delay:${i*0.07}s" onclick="currentPageData=window['${dataKey}'];openProductByIndex(${i})">
+      <div class="card-img-wrap"><img src="${p.img}" loading="lazy" onerror="this.src='https://placehold.co/400x240/f3ede4/8a7d70?text=${encodeURIComponent(p.name)}'"></div>
+      <div class="card-content">
+        <h3>${p.name}</h3>
+        <p>${p.tagline}</p>
+        <div class="card-footer"><div class="price">$${p.price}</div><div class="card-cta">View →</div></div>
+      </div>
+    </div>`).join('');
+  observeReveal();
+}
+
+function buildCardsv2(data, container) {
+  currentPageData = data;
+  const dataKey = "bgcat_" + Date.now();
+  window[dataKey] = data;
+  container.innerHTML = data.map((p, i) => `
+    <div class="card reveal" style="animation-delay:${i*0.06}s" onclick="currentPageData=window['${dataKey}'];openProductByIndex(${i})">
+      <div class="card-img-wrap"><img src="${p.img}" loading="lazy" onerror="this.src='https://placehold.co/400x240/f3ede4/8a7d70?text=${encodeURIComponent(p.name)}'"></div>
+      <div class="card-content">
+        <h3>${p.name}</h3>
+        <p>${p.tagline}</p>
+        <div class="card-footer"><div class="price">$${p.price}</div><div class="card-cta">View →</div></div>
+      </div>
+    </div>`).join('');
+  observeReveal();
+}
+
+renderHomeSection(fadhiProducts, "fadhi-home", 4);
+renderHomeSection(qaaciProducts, "qaaci-home", 4);
+
+function setActiveNav(id){ document.querySelectorAll("nav a").forEach(a => a.classList.remove("active")); if(id) document.getElementById(id).classList.add("active"); }
+
+function showHome(){
+  document.getElementById("homePage").style.display = "block";
+  document.getElementById("categoryPage").style.display = "none";
+  document.getElementById("productPage").style.display = "none";
+  currentCategory = null; setActiveNav("nav-home"); window.scrollTo(0, 0);
+}
+
+function showCategory(cat){
+  currentCategory = cat;
+  const info = categoryInfo[cat];
+  document.getElementById("categoryTitle").innerHTML = info.title;
+  document.getElementById("categorySubtitle").innerText = info.subtitle;
+  buildCardsv2(info.data, document.getElementById("categoryGrid"));
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("categoryPage").style.display = "block";
+  document.getElementById("productPage").style.display = "none";
+  setActiveNav("nav-" + cat); window.scrollTo(0, 0);
+}
+
+function goBack(){
+  document.getElementById("productPage").style.display = "none";
+  if(currentCategory){ showCategory(currentCategory); } else { showHome(); setTimeout(() => window.scrollTo(0, lastScroll), 50); }
+}
+
+function observeReveal(){
+  const obs = new IntersectionObserver((entries) => { entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add("visible"); obs.unobserve(e.target); } }); }, { threshold: 0.07 });
+  document.querySelectorAll(".reveal:not(.visible)").forEach(el => obs.observe(el));
+}
+observeReveal();
+
+window.addEventListener('scroll', () => { document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+</script>
+
+</body>
+</html>
